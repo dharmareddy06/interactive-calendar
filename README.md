@@ -93,5 +93,5 @@ You can personalize the monthly headers by replacing the images in `public/image
 ---
 
 <p align="center">
-  Crafted with intention by **Dharma Reddy Ponguru**
+  Crafted with intention by <strong>Dharma Reddy Ponguru</strong>
 </p>
