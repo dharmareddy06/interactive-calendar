@@ -48,7 +48,11 @@ export function HeroSection() {
   };
 
   return (
-    <section id="hero-section" className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/7] sm:aspect-[21/9] mb-6 sm:mb-8 lg:mb-12 shadow-sm group select-none bg-stone-100 dark:bg-stone-800/20">
+    <section 
+      key={currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' })}
+      id="hero-section" 
+      className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/7] sm:aspect-[21/9] mb-6 sm:mb-8 lg:mb-12 shadow-sm group select-none bg-stone-100 dark:bg-stone-800/20 animate-page-flip"
+    >
       {/* Background image */}
       <img
         key={imgSrc}

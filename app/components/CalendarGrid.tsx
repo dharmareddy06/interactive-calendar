@@ -62,7 +62,11 @@ export function CalendarGrid() {
     isSameDay(day, selectedStartDate);
 
   return (
-    <section id="calendar-section" className="bg-surface-container-lowest rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)]">
+    <section 
+      key={currentDate.toLocaleString('en-US', { month: 'long', year: 'numeric' })}
+      id="calendar-section" 
+      className="bg-surface-container-lowest rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.04)] animate-page-flip"
+    >
       {/* Month navigation */}
       <div className="flex justify-between items-center mb-5 sm:mb-6 px-1 sm:px-4">
         <button

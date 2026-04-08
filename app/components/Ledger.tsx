@@ -3,7 +3,7 @@
 import { useCalendar } from "../lib/CalendarContext";
 import { format, isSameDay } from "date-fns";
 import { cn } from "../lib/utils";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function Ledger() {
   const {
@@ -20,8 +20,13 @@ export function Ledger() {
     clearSelection,
     openModal,
   } = useCalendar();
-
+  
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  
   const [expandedNoteId, setExpandedNoteId] = useState<string | null>(null);
+  
+  if (!mounted) return null;
 
   // Filter logic: If a date is selected, show only that date's notes. Otherwise show the whole month.
   const allMonthNotes = getNotesForMonth(currentDate);
@@ -49,11 +54,8 @@ export function Ledger() {
 
       <aside
         className={cn(
-          "fixed right-0 top-0 h-full w-[85vw] sm:w-[400px] xl:w-[480px] bg-surface-container-low pt-[72px] md:pt-24 pb-6 px-6 sm:px-8 xl:px-10 flex-col border-l border-outline-variant/20 shadow-[-10px_0_30px_rgba(0,0,0,0.02)] z-30 transition-transform duration-300 ease-out overflow-hidden",
-          // Desktop: always visible on lg+
-          "hidden lg:flex",
-          // Mobile: slide in/out
-          isLedgerOpen ? "!flex translate-x-0" : "lg:translate-x-0 translate-x-full"
+          "fixed right-0 top-0 h-full w-[85vw] sm:w-[400px] xl:w-[480px] bg-surface-container-low pt-32 pb-6 px-6 sm:px-8 xl:px-10 flex flex-col border-l border-outline-variant/20 shadow-[-10px_0_30px_rgba(0,0,0,0.02)] z-30 transition-transform duration-300 ease-out overflow-hidden",
+          isLedgerOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
         <div className="absolute left-5 top-0 bottom-0 notebook-margin h-full pointer-events-none opacity-40" />
@@ -79,12 +81,6 @@ export function Ledger() {
                 {selectedDate ? format(selectedDate, "MMMM d, yyyy") : format(currentDate, "MMMM yyyy")}
               </p>
             </div>
-            <button
-              onClick={closeLedger}
-              className="lg:hidden material-symbols-outlined text-on-surface-variant hover:text-primary p-1 rounded-full transition-colors"
-            >
-              close
-            </button>
           </header>
 
           {/* Scrollable content */}

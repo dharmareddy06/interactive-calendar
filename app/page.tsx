@@ -12,7 +12,7 @@ export default function CalendarPage() {
     <CalendarProvider>
       <TopAppBar />
 
-      <div className="flex min-h-screen pt-[72px] md:pt-24 overflow-x-hidden">
+      <div className="flex min-h-screen pt-32 overflow-x-hidden">
         <SideNav />
 
         <MainCanvas />

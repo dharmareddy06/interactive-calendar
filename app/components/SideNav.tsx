@@ -3,11 +3,10 @@
 import { useCalendar, SideNavSection } from "../lib/CalendarContext";
 import { cn } from "../lib/utils";
 import { format } from "date-fns";
+import { useState, useEffect } from "react";
 
 const NAV_ITEMS: { label: string; icon: string; section: SideNavSection }[] = [
   { label: "Notes", icon: "edit_note", section: "notes" },
-  { label: "Deadlines", icon: "event_upcoming", section: "deadlines" },
-  { label: "Collections", icon: "auto_stories", section: "collections" },
 ];
 
 export function SideNav() {
@@ -22,6 +21,12 @@ export function SideNav() {
     notes,
     getNotesForMonth,
   } = useCalendar();
+  
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  
+  if (!mounted) return null;
+
 
   const monthNotes = getNotesForMonth(currentDate);
   const noteCount = monthNotes.filter((n) => n.type === "note").length;
@@ -50,7 +55,7 @@ export function SideNav() {
       {/* Sidebar */}
       <aside
         className={cn(
-          "bg-stone-100 fixed left-0 top-0 h-full flex flex-col pt-[72px] md:pt-24 pb-6 w-72 sm:w-80 z-40 transition-transform duration-300 ease-out shadow-xl xl:shadow-none border-r border-outline-variant/10",
+          "bg-stone-100 fixed left-0 top-0 h-full flex flex-col pt-32 pb-6 w-72 sm:w-80 z-40 transition-transform duration-300 ease-out shadow-xl xl:shadow-none border-r border-outline-variant/10",
           isSideNavOpen
             ? "translate-x-0"
             : "-translate-x-full xl:translate-x-0"

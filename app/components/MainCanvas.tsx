@@ -3,19 +3,24 @@
 import { useCalendar } from "../lib/CalendarContext";
 import { HeroSection } from "./HeroSection";
 import { CalendarGrid } from "./CalendarGrid";
+import { cn } from "../lib/utils";
 import { YearlyView } from "./YearlyView";
 import { ArchiveView } from "./ArchiveView";
 
 export function MainCanvas() {
-  const { viewMode } = useCalendar();
+  const { viewMode, isLedgerOpen } = useCalendar();
 
   return (
-    <main className="flex-grow xl:ml-80 lg:mr-[400px] xl:mr-[480px] p-4 sm:p-6 md:p-8 xl:p-10 relative z-0 transition-all duration-300 w-full max-w-full overflow-x-hidden">
+    <main className={cn(
+      "flex-grow xl:ml-80 p-4 sm:p-6 md:p-8 xl:p-10 relative z-0 transition-all duration-300 w-full max-w-full overflow-x-hidden",
+      isLedgerOpen ? "lg:mr-[400px] xl:mr-[480px]" : "mr-0"
+    )}>
       {viewMode === "monthly" && (
         <div className="relative group/canvas">
           {/* Calendar Paper Shadow/Stack Effect */}
           <div className="absolute -inset-1 bg-stone-200/50 dark:bg-stone-800/30 rounded-[2rem] blur-xl opacity-0 group-hover/canvas:opacity-100 transition-opacity duration-1000" />
           
+
           <div className="relative bg-white dark:bg-surface rounded-2xl sm:rounded-3xl p-1 sm:p-1.5 ring-1 ring-stone-200/50 dark:ring-stone-800/50">
             <HeroSection />
             

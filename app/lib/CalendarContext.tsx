@@ -116,9 +116,16 @@ const STORAGE_KEYS = {
 };
 
 export function CalendarProvider({ children }: { children: ReactNode }) {
-  const todayDate = new Date();
-  const [today] = useState(todayDate);
-  const [currentDate, setCurrentDate] = useState(new Date(todayDate.getFullYear(), todayDate.getMonth(), 1));
+  // Use a stable initial date for SSR to prevent hydration mismatches
+  const [today, setToday] = useState<Date>(new Date(2026, 3, 8)); // Fixed date for initial render
+  const [currentDate, setCurrentDate] = useState<Date>(new Date(2026, 3, 1));
+  
+  // Update to real dates on mount
+  useEffect(() => {
+    const now = new Date();
+    setToday(now);
+    setCurrentDate(new Date(now.getFullYear(), now.getMonth(), 1));
+  }, []);
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedStartDate, setSelectedStartDate] = useState<Date | null>(null);
   const [selectedEndDate, setSelectedEndDate] = useState<Date | null>(null);
