@@ -12,6 +12,7 @@ import {
   isSameDay,
   isWithinInterval,
   getDay,
+  differenceInCalendarDays,
 } from "date-fns";
 import { cn } from "../lib/utils";
 
@@ -112,7 +113,7 @@ export function CalendarGrid() {
               {format(selectedEndDate, "MMM d")}
             </span>
             <span className="text-xs text-primary/70 ml-1">
-              ({days.filter(isInRange).length + 2} days)
+              ({differenceInCalendarDays(selectedEndDate, selectedStartDate) + 1} days)
             </span>
           </div>
           <button
